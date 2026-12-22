@@ -28,7 +28,7 @@ const Clock = ({ settings }: ClockProps) => {
 			setDate(moment().format("dddd, MMMM DD, YYYY"));
 		}, 100);
 
-		() => {
+		return () => {
 			clearInterval(clockInterval);
 		};
 	}, []);

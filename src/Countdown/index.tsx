@@ -67,6 +67,7 @@ const Countdown = ({
 			const diffInSeconds = endTime.diff(currentTime, "seconds");
 
 			if (diffInSeconds < 0) {
+				clearInterval(clockInterval);
 				setInvalidDate(completedLabel || "Completed! 🎉");
 				return;
 			}

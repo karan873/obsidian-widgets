@@ -1,6 +1,6 @@
 import { ItemView, ViewStateResult, WorkspaceLeaf } from "obsidian";
 import React from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, Root } from "react-dom/client";
 import WidgetConfig from "src/WidgetConfig";
 import { HelperFunctions } from "./types/HelperFunctions";
 import { WidgetSettings } from "./types/Widgets";
@@ -12,6 +12,7 @@ export type IWidgetConfigPersistedState = WidgetSettings & {
 };
 
 export class WidgetView extends ItemView {
+	private root?: Root;
 	helperFunctions: HelperFunctions;
 	leaf: WorkspaceLeaf;
 
@@ -51,9 +52,9 @@ export class WidgetView extends ItemView {
 	render(): void {
 		const container = this.containerEl.children[1];
 
-		const root = createRoot(container);
+		this.root ??= createRoot(container);
 
-		root.render(
+		this.root.render(
 			<WidgetConfig
 				setConfig={this.setConfig.bind(this)}
 				getState={this.getState.bind(this)}
@@ -64,7 +65,8 @@ export class WidgetView extends ItemView {
 	}
 
 	async onClose(): Promise<void> {
-		// Clean up view before closing
+		this.root?.unmount();
+		this.root = undefined;
 	}
 
 	async setState(

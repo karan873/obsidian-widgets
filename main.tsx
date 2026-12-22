@@ -1,4 +1,4 @@
-import { Editor, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
+import { Editor, MarkdownRenderChild, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { Widget } from "./src/Widget";
@@ -69,6 +69,9 @@ export default class ObsidianWidgets extends Plugin {
 					});
 
 				const root = createRoot(el);
+				const child = new MarkdownRenderChild(el);
+				child.register(() => root.unmount());
+				ctx.addChild(child);
 
 				// @ts-ignore
 				root.render(
