@@ -1,5 +1,7 @@
 # Widget timer regression checks
 
+Verify clock cleanup with the clock formatting fix from #66 applied. Countdown cleanup can be tested independently.
+
 Use a test vault with the plugin enabled. Open Developer Tools and record a
 Performance trace while running each check. Follow timer callbacks to the
 plugin bundle to distinguish them from Obsidian's own timers.
